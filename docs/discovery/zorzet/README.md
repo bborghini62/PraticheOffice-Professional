@@ -4,7 +4,8 @@ Materiale interno Lumiak per la discovery con lo studio di architettura. La Fase
 
 | Documento | Uso |
 | --- | --- |
-| [FASE-0-KIT-INCONTRO.md](./FASE-0-KIT-INCONTRO.md) | Traccia dell’incontro (30–60 minuti): obiettivi, agenda, domande, materiali da chiedere |
+| [FASE-0-KIT-INCONTRO.pdf](./FASE-0-KIT-INCONTRO.pdf) | Kit stampabile, 4 pagine A4, da portare in incontro |
+| [FASE-0-KIT-INCONTRO.md](./FASE-0-KIT-INCONTRO.md) | Stesso testo, in markdown |
 | [FASE-0-MAPPATURA.md](./FASE-0-MAPPATURA.md) | Cosa PraticheOffice copre già, cosa è solo previsto, cosa manca rispetto ai quattro ambiti |
 | [FASE-0-INVENTARIO.md](./FASE-0-INVENTARIO.md) | Scheda vuota per annotare le risposte e chiudere i criteri di successo della Fase 0 |
 

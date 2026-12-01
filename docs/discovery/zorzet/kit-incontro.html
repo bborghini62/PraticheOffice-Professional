@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <title>LumiaK — Fase 0 · Kit incontro cliente · Project Zorzet</title>
+  <style>
+    @font-face {
+      font-family: "Inter";
+      src: url("file:///usr/share/fonts/truetype/macos/Inter-Regular.ttf");
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: "Inter";
+      src: url("file:///usr/share/fonts/truetype/macos/Inter-Medium.ttf");
+      font-weight: 500;
+    }
+    @font-face {
+      font-family: "Inter";
+      src: url("file:///usr/share/fonts/truetype/macos/Inter-SemiBold.ttf");
+      font-weight: 600;
+    }
+    @font-face {
+      font-family: "Inter";
+      src: url("file:///usr/share/fonts/truetype/macos/Inter-Bold.ttf");
+      font-weight: 700;
+    }
+    @font-face {
+      font-family: "Inter";
+      src: url("file:///usr/share/fonts/truetype/macos/Inter-Italic.ttf");
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    :root {
+      --nero: #1d1d1b;
+      --verde: #a6d608;
+      --sabbia: #e8e6e1;
+      --grigio: #76766e;
+      --grigio-chiaro: #f6f6f6;
+      --blu: #3b4256;
+    }
+
+    @page {
+      size: A4;
+      margin: 16mm 14mm 16mm 14mm;
+      @top-right {
+        content: "Fase 0  ·  Project Zorzet";
+        font-family: "Inter", sans-serif;
+        font-size: 8pt;
+        color: #76766e;
+      }
+      @bottom-left {
+        content: "LUMIAK S.R.L.  ·  Riservato — uso interno";
+        font-family: "Inter", sans-serif;
+        font-size: 8pt;
+        color: #76766e;
+      }
+      @bottom-right {
+        content: counter(page) " / " counter(pages);
+        font-family: "Inter", sans-serif;
+        font-size: 8pt;
+        font-weight: 600;
+        color: #1d1d1b;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      color: var(--nero);
+      font-family: "Inter", sans-serif;
+      font-size: 9.5pt;
+      line-height: 1.38;
+    }
+
+    .rule {
+      height: 4px;
+      background: var(--verde);
+      margin: 0 0 10px;
+    }
+
+    header.mast {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+
+    header.mast img {
+      height: 28px;
+      width: auto;
+    }
+
+    .badge {
+      font-size: 8pt;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--blu);
+      background: var(--sabbia);
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    h1 {
+      font-size: 16.5pt;
+      line-height: 1.15;
+      font-weight: 700;
+      margin: 0 0 2px;
+    }
+
+    .subtitle {
+      margin: 0 0 10px;
+      color: var(--blu);
+      font-size: 10.5pt;
+      font-weight: 500;
+    }
+
+    h2 {
+      font-size: 12pt;
+      line-height: 1.2;
+      font-weight: 700;
+      margin: 14px 0 6px;
+      padding-top: 2px;
+      break-after: avoid;
+    }
+
+    h3 {
+      font-size: 10pt;
+      font-weight: 600;
+      margin: 10px 0 4px;
+      break-after: avoid;
+    }
+
+    p { margin: 0 0 6px; }
+
+    .lead { font-weight: 500; }
+
+    ul { margin: 4px 0 8px; padding-left: 16px; }
+    li { margin: 0 0 2px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 4px 0 8px;
+      font-size: 8.7pt;
+    }
+
+    th, td {
+      border: 0.4pt solid #d5d3cc;
+      padding: 4px 6px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: var(--sabbia);
+      font-weight: 600;
+      color: var(--nero);
+    }
+
+    tr { break-inside: avoid; }
+
+    td.k { width: 28%; font-weight: 600; background: var(--grigio-chiaro); }
+
+    .checks { list-style: none; padding-left: 0; margin: 2px 0 8px; }
+    .checks li {
+      padding-left: 16px;
+      position: relative;
+      margin: 0 0 4px;
+      break-inside: avoid;
+    }
+    .checks li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 8.5px;
+      height: 8.5px;
+      border: 1px solid var(--nero);
+      border-radius: 1px;
+      background: white;
+    }
+
+    .note {
+      font-size: 8.5pt;
+      color: var(--grigio);
+      font-style: italic;
+      margin: 0 0 8px;
+    }
+
+    .company {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 0.6pt solid var(--sabbia);
+      font-size: 8pt;
+      color: var(--blu);
+    }
+    .company strong { color: var(--nero); }
+    .tagline { color: var(--grigio); font-style: italic; }
+
+    .owners p { margin: 0 0 6px; }
+    .memo p { margin: 0 0 7px; }
+    .write {
+      border-bottom: 0.6pt solid #b9b7b0;
+      height: 14px;
+      margin: 0 0 8px;
+    }
+    .line {
+      display: inline-block;
+      border-bottom: 0.6pt solid #b9b7b0;
+      min-width: 180px;
+      height: 0.9em;
+    }
+    .line.short { min-width: 28px; }
+    .line.mid { min-width: 90px; }
+    .line.long { min-width: 280px; }
+  </style>
+</head>
+<body>
+  <div class="rule"></div>
+  <header class="mast">
+    <img src="assets/logo-lumiak.svg" alt="LumiaK" />
+    <span class="badge">Riservato — uso interno</span>
+  </header>
+
+  <h1>Fase 0 · Mappatura e discovery</h1>
+  <p class="subtitle">Kit incontro cliente — assistente digitale operativo per studio di architettura (Project Zorzet)</p>
+
+  <table>
+    <tbody>
+      <tr><td class="k">Documento</td><td>Riservato — uso interno incontro cliente</td></tr>
+      <tr><td class="k">Durata indicativa</td><td>30–60 minuti</td></tr>
+      <tr><td class="k">Data incontro</td><td>____ / ____ / ________ &nbsp;&nbsp;·&nbsp;&nbsp; ora ________</td></tr>
+      <tr><td class="k">Partecipanti Lumiak</td><td></td></tr>
+      <tr><td class="k">Partecipanti studio</td><td></td></tr>
+    </tbody>
+  </table>
+
+  <p class="company"><strong>LUMIAK S.R.L.</strong> · C.so Giacomo Matteotti 42, Torino (TO) 10121 · P.IVA/CF 13434390012 · lumiak.it · info@lumiak.it<br />
+  <span class="tagline">Uniamo processi, persone e tecnologia · UNLOCK POTENTIAL</span></p>
+
+  <h2>1. Obiettivi dell’incontro</h2>
+  <p>La Fase 0 non introduce ancora tooling produttivo. Serve a capire come lo studio lavora oggi, dove si perdono scadenze e decisioni, e quale pezzo del sistema conviene costruire per primo.</p>
+  <p class="lead">Esito atteso in 30–60 minuti: un quadro condiviso su NAS, posta Outlook, responsabilità pratiche, vincoli privacy e priorità MVP — sufficiente per redigere inventario e proposta di scope Fase 1.</p>
+
+  <h3>Cosa vogliamo ottenere</h3>
+  <ul>
+    <li>Inventario operativo: cartelle NAS, naming progetti, tipi di pratica e scadenze rilevanti</li>
+    <li>Mappa posta Microsoft 365 / Outlook (caselle, volume, allegati, uso reale)</li>
+    <li>Regole di responsabilità: chi segue quale pratica / cantiere</li>
+    <li>Definizione operativa di “risposta ricevuta” e soglie di sollecito</li>
+    <li>Vincoli GDPR / hosting (NAS on-prem vs cloud EU) e accessi per collaboratore</li>
+    <li>Priorità firmata: quale dolore affrontare per primo nell’MVP</li>
+  </ul>
+
+  <h3>Cosa non è obiettivo oggi</h3>
+  <ul>
+    <li>Dimostrazione di prodotto finito o chatbot generico</li>
+    <li>Accesso produttivo ai sistemi dello studio (salvo accordi espliciti)</li>
+    <li>Dimensionamento commerciale definitivo senza inventario</li>
+    <li>Scelte architetturali chiuse prima dei vincoli IT e privacy</li>
+  </ul>
+
+  <h2>2. Agenda proposta</h2>
+  <p>Tempo totale consigliato: <strong>45 minuti</strong> (compressibile a 30 o estendibile a 60).</p>
+  <table>
+    <thead>
+      <tr><th style="width:18%">Tempo</th><th style="width:32%">Blocco</th><th>Focus</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>0–5 min</td><td>Apertura e cornice</td><td>Obiettivo Fase 0, perimetro progetto, regole di riservatezza</td></tr>
+      <tr><td>5–15 min</td><td>Organizzazione e strumenti</td><td>Collaboratori, ruoli, volumi, tool già in uso</td></tr>
+      <tr><td>15–25 min</td><td>NAS e pratiche edilizie</td><td>Struttura cartelle, naming, SCIA/PdC/oneri/integrazioni/fine lavori</td></tr>
+      <tr><td>25–35 min</td><td>Outlook e follow-up</td><td>Caselle, email senza risposta, definizione di “risposta”</td></tr>
+      <tr><td>35–40 min</td><td>Cantieri, privacy, priorità</td><td>Ricostruzione decisioni; hosting/accessi; dolore MVP</td></tr>
+      <tr><td>40–45 min</td><td>Documentazione e chiusure</td><td>Materiali da inviare, progetti pilota, prossimi passi</td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. Ambito da esplorare</h2>
+  <ul>
+    <li><strong>Scadenze pratiche da NAS</strong> — Estrarre da documenti e cartelle (SCIA, PdC, oneri, integrazioni, fine lavori) le scadenze e notificarle al responsabile.</li>
+    <li><strong>Ricerca intelligente su Outlook</strong> — Domande in linguaggio naturale sulla corrispondenza, con citazione delle email (poi allegati).</li>
+    <li><strong>Email senza risposta / solleciti</strong> — Monitorare preventivi, imprese, committenza, documenti richiesti; segnalare ritardi e proporre solleciti.</li>
+    <li><strong>Cruscotto studio / cantieri</strong> — Vista per cliente/progetto/cantiere; integrazioni future con calendari, cronoprogrammi e fatturazione.</li>
+  </ul>
+  <p><strong>Ipotesi di sequenza (da validare):</strong> MVP su scadenze + notifiche → follow-up email → ricerca conversazionale → cruscotto quando i dati sono affidabili.</p>
+
+  <h2>4. Domande da fare — checklist</h2>
+  <p class="note">Traccia viva. Annotare le risposte sotto ogni domanda.</p>
+
+  <h3>A · Organizzazione studio</h3>
+  <ul class="checks">
+    <li>Quanti collaboratori lavorano su pratiche/cantieri? Quali ruoli (titolari, progettisti, praticanti, segreteria, amministrazione)?</li>
+    <li>Quanti progetti / pratiche / cantieri attivi in parallelo tipicamente?</li>
+    <li>Esiste un organigramma formale o responsabilità «di fatto» per cliente/progetto?</li>
+    <li>Come si assegna oggi il responsabile di una pratica o di un cantiere?</li>
+  </ul>
+
+  <h3>B · NAS — accesso e struttura</h3>
+  <ul class="checks">
+    <li>Marca/modello NAS (se noto)? Accesso da studio: SMB, VPN, altro?</li>
+    <li>Esiste un account di servizio / utente tecnico in sola lettura, o solo account personali?</li>
+    <li>Struttura cartelle tipica di un progetto? Naming progetti/cantieri?</li>
+    <li>Dove stanno SCIA, PdC, oneri/rate, richieste di integrazione, fine lavori e adempimenti ricorrenti?</li>
+    <li>Permessi: tutti vedono tutto, o segregazione per progetto/cliente?</li>
+    <li>Ci sono eccezioni (progetti fuori schema, archivi storici, cartelle personali)?</li>
+  </ul>
+
+  <h3>C · Pratiche e scadenze</h3>
+  <ul class="checks">
+    <li>Quali tipi di pratica gestite più spesso (SCIA, PdC, CILA, autorizzazioni, ecc.)?</li>
+    <li>Quali scadenze fanno più danno se dimenticate (integrazioni enti, oneri, fine lavori…)?</li>
+    <li>Come funzionano oggi i reminder (calendario, Excel, a memoria, altro)?</li>
+    <li>Casi tipici di dimenticanza negli ultimi 6–12 mesi?</li>
+    <li>Le scadenze sono scritte nei documenti, nei nomi file, o solo nelle email?</li>
+  </ul>
+
+  <h3>D · Posta Outlook / Microsoft 365</h3>
+  <ul class="checks">
+    <li>Microsoft 365 attivo? Tenant unico? Chi è il referente admin?</li>
+    <li>Caselle personali vs condivise (per progetto/studio)? Alias?</li>
+    <li>Uso di cartelle, categorie, regole, flag? Convenzioni di naming nei subject?</li>
+    <li>Volume orientativo: messaggi/giorno per persona; peso degli allegati (PDF, DWG…)?</li>
+    <li>La corrispondenza di cantiere resta in Outlook o viene anche archiviata sul NAS?</li>
+  </ul>
+
+  <h3>E · Follow-up e solleciti</h3>
+  <ul class="checks">
+    <li>Cosa conta come «risposta ricevuta» (email di conferma, documento firmato, silenzio-assenso, altro)?</li>
+    <li>Soglie di sollecito preferite (es. 5 / 10 / 15 giorni) e differenze per tipo di destinatario?</li>
+    <li>Chi deve essere avvisato: mittente, responsabile pratica, titolare, segreteria?</li>
+    <li>Tipi di invio da monitorare prioritariamente: preventivi, imprese/fornitori, committenza, enti, documenti richiesti?</li>
+  </ul>
+
+  <h3>F · Cantieri e decisioni</h3>
+  <ul class="checks">
+    <li>Come ricostruite oggi una decisione di cantiere (es. misura serramento 110 vs 120)?</li>
+    <li>Le decisioni vivono soprattutto in email, verbale, WhatsApp, disegno, o mix?</li>
+    <li>Quanto spesso serve ritrovare «chi ha deciso cosa e quando» a mesi di distanza?</li>
+  </ul>
+
+  <h3>G · Tool già in uso</h3>
+  <ul class="checks">
+    <li>Excel / fogli condivisi per scadenze o anagrafiche?</li>
+    <li>Gestionale studio, Planner/To Do, calendari condivisi, software cantieri?</li>
+    <li>Fatturazione / pagamenti / cronoprogrammi: quali prodotti e quanto sono aggiornati?</li>
+    <li>Cosa funziona già bene e non va sostituito?</li>
+  </ul>
+
+  <h3>H · Notifiche preferite</h3>
+  <ul class="checks">
+    <li>Canale preferito: email, Microsoft Teams, altro?</li>
+    <li>Frequenza accettabile (giornaliera / evento / digest) e orari «non disturbare»?</li>
+    <li>Reminder anticipati utili: T-7 / T-30 / T-90 o altre soglie?</li>
+  </ul>
+
+  <h3>I · Privacy / GDPR e accessi</h3>
+  <ul class="checks">
+    <li>Vincolo hosting: solo on-prem/NAS, cloud EU accettabile, o ibrido?</li>
+    <li>Policy di retention e cancellazione già esistenti?</li>
+    <li>Accessi per collaboratore: minimo privilegio per progetto già in vigore?</li>
+    <li>Dati particolarmente sensibili dei clienti da escludere o segregare?</li>
+    <li>Serve audit log di «chi ha interrogato cosa» fin dal MVP?</li>
+  </ul>
+
+  <h3>J · Priorità MVP</h3>
+  <ul class="checks">
+    <li>Quale dolore è più urgente oggi: scadenze pratiche, solleciti email, o ricerca storica decisioni di cantiere?</li>
+    <li>Su quanti progetti pilota siete disposti a partire (idealmente 3–5 con pratiche attive)?</li>
+    <li>Cosa deve essere vero fra 8–12 settimane perché consideriate la Fase 1 un successo?</li>
+  </ul>
+
+  <h2>5. Documentazione da richiedere al cliente</h2>
+  <p>Preferire campioni anonimizzati; materiali reali solo sotto NDA / accordo di riservatezza. Non richiedere password in chiaro in email.</p>
+  <table>
+    <thead>
+      <tr><th style="width:42%">Documento / materiale</th><th>Perché serve</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Esempio struttura cartelle NAS (screenshot o export albero di 1–2 progetti tipo)</td><td>Capire naming, profondità cartelle e dove vivono i documenti di pratica</td></tr>
+      <tr><td>3–5 progetti pilota candidati (con pratiche attive)</td><td>Definire il perimetro MVP e validare estrazione scadenze su casi reali</td></tr>
+      <tr><td>Campioni (anonimizzati o sotto NDA): SCIA, richiesta integrazione ente, computo oneri/rate, comunicazione fine lavori</td><td>Calibrare estrazione campi e glossario documentale dello studio</td></tr>
+      <tr><td>Anagrafica responsabili pratiche (progetto → persona)</td><td>Associare notifiche e ownership senza ambiguità</td></tr>
+      <tr><td>Esempi email: preventivo senza risposta; richiesta a impresa; decisione committenza; richiesta documento</td><td>Definire intent, soglie di sollecito e pattern linguistici reali</td></tr>
+      <tr><td>Eventuale export elenco pratiche aperte / scadenze già note</td><td>Baseline per confronto e priorità dei tipi di scadenza</td></tr>
+      <tr><td>Policy IT esistenti; contatto admin Microsoft 365; schema accessi NAS</td><td>Valutare connettori, permessi, compliance e percorso di integrazione</td></tr>
+      <tr><td>Organigramma sintetico / elenco collaboratori</td><td>Dimensionare ruoli, destinatari notifiche e segregazione accessi</td></tr>
+    </tbody>
+  </table>
+
+  <h2>6. Criteri di successo della Fase 0</h2>
+  <p>La Fase 0 è conclusa quando esistono output condivisi e utilizzabili per avviare lo scope MVP — non quando esiste già un software in produzione.</p>
+  <ul>
+    <li><strong>Inventario</strong> — struttura NAS (almeno su progetti tipo), tipi di pratica/scadenza, mappa posta, collaboratori e responsabilità</li>
+    <li><strong>Priorità firmate</strong> — ordinamento esplicito dei dolori sottoscritto dallo studio</li>
+    <li><strong>Scope MVP</strong> — bozza Fase 1: 2–3 tipi di scadenza, 3–5 progetti pilota, canale notifiche, ipotesi hosting/accessi</li>
+    <li><strong>Materiali acquisiti o pianificati</strong> — almeno un sottoinsieme della documentazione richiesta, con data di consegna per il resto</li>
+    <li><strong>Vincoli chiari</strong> — GDPR, retention, on-prem vs cloud EU, cosa non può uscire dal NAS</li>
+  </ul>
+
+  <h2>7. Prossimi passi post-incontro</h2>
+  <ol>
+    <li><strong>Verbale sintetico</strong> — Lumiak invia entro 2 giorni lavorativi: decisioni, aperti, elenco materiali, owner lato studio</li>
+    <li><strong>Raccolta documentazione</strong> — lo studio carica campioni e alberi cartelle; Lumiak verifica e pone domande puntuali</li>
+    <li><strong>Inventario strutturato</strong> — redazione inventario NAS / Outlook / responsabilità / vincoli privacy</li>
+    <li><strong>Proposta scope MVP (Fase 1)</strong> — scadenze e notifiche su progetti pilota, con ipotesi tecniche e dipendenze</li>
+    <li><strong>Checkpoint di conferma</strong> — breve call per firmare priorità e avviare Fase 1</li>
+  </ol>
+  <div class="owners">
+    <p>Referente operativo studio <span class="line long"></span></p>
+    <p>Referente IT / admin M365 <span class="line long"></span></p>
+    <p>Referente Lumiak <span class="line long"></span></p>
+  </div>
+
+  <h2>8. Glossario minimo</h2>
+  <table>
+    <thead>
+      <tr><th style="width:28%">Termine</th><th>Significato</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>SCIA</td><td>Segnalazione Certificata di Inizio Attività</td></tr>
+      <tr><td>PdC</td><td>Permesso di Costruire</td></tr>
+      <tr><td>CILA / CIL</td><td>Comunicazione di lavori (variabile per Comune)</td></tr>
+      <tr><td>Oneri concessori</td><td>Importi dovuti al Comune; spesso rateizzati</td></tr>
+      <tr><td>Integrazione documentale</td><td>Richiesta dell’ente con termine di risposta</td></tr>
+      <tr><td>Fine lavori</td><td>Comunicazione / adempimenti di chiusura</td></tr>
+      <tr><td>NAS</td><td>Network Attached Storage dello studio</td></tr>
+      <tr><td>Microsoft Graph</td><td>API ufficiali Microsoft 365 (posta, calendario, ecc.)</td></tr>
+      <tr><td>MVP</td><td>Minimum Viable Product — primo perimetro utile</td></tr>
+      <tr><td>Responsabile pratica</td><td>Owner operativo di scadenze e solleciti</td></tr>
+      <tr><td>Thread aperti</td><td>Email che attendono ancora una risposta rilevante</td></tr>
+      <tr><td>Hosting ibrido</td><td>Documenti sul NAS; metadati/indici in cloud EU o on-prem</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Chiusura incontro — memo rapido</h2>
+  <div class="memo">
+    <p>Priorità MVP dichiarata <span class="line long"></span></p>
+    <p>Progetti pilota <span class="line long"></span></p>
+    <p>Materiali promessi entro <span class="line short"></span> / <span class="line short"></span> / <span class="line mid"></span></p>
+    <p>Prossimo checkpoint <span class="line short"></span> / <span class="line short"></span> / <span class="line mid"></span></p>
+    <p>Note libere</p>
+    <p class="write"></p>
+    <p class="write"></p>
+    <p class="write"></p>
+  </div>
+</body>
+</html>
